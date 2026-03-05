@@ -91,7 +91,7 @@ func shouldRunSkillsCheck(now time.Time, lastCheckedAt string) bool {
 
 func skillsAutoCheckEnabled(value string) bool {
 	if value == "" {
-		return true
+		return false
 	}
 
 	switch strings.ToLower(strings.TrimSpace(value)) {
@@ -100,7 +100,7 @@ func skillsAutoCheckEnabled(value string) bool {
 	case "0", "false", "no", "n", "off":
 		return false
 	default:
-		return true
+		return false
 	}
 }
 

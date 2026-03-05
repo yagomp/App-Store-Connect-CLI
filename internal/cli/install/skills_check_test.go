@@ -20,7 +20,7 @@ func TestSkillsAutoCheckEnabled(t *testing.T) {
 		value string
 		want  bool
 	}{
-		{name: "default enabled", value: "", want: true},
+		{name: "default disabled", value: "", want: false},
 		{name: "true", value: "true", want: true},
 		{name: "yes", value: "yes", want: true},
 		{name: "y", value: "y", want: true},
@@ -31,7 +31,7 @@ func TestSkillsAutoCheckEnabled(t *testing.T) {
 		{name: "n", value: "n", want: false},
 		{name: "off", value: "off", want: false},
 		{name: "zero", value: "0", want: false},
-		{name: "invalid falls back to enabled", value: "maybe", want: true},
+		{name: "invalid falls back to disabled", value: "maybe", want: false},
 	}
 
 	for _, tt := range tests {
@@ -185,7 +185,7 @@ func TestMaybeCheckForSkillUpdates_SkipsWhenDisabled(t *testing.T) {
 	}
 }
 
-func TestMaybeCheckForSkillUpdates_RunsByDefaultWhenUnset(t *testing.T) {
+func TestMaybeCheckForSkillUpdates_SkipsByDefaultWhenUnset(t *testing.T) {
 	origLoad := loadConfigForSkillsCheck
 	origProgress := progressEnabledForCheck
 	t.Cleanup(func() {
@@ -203,8 +203,8 @@ func TestMaybeCheckForSkillUpdates_RunsByDefaultWhenUnset(t *testing.T) {
 	}
 
 	MaybeCheckForSkillUpdates(context.Background())
-	if !loadCalled {
-		t.Fatal("expected config load to run when auto-check env var is unset")
+	if loadCalled {
+		t.Fatal("expected config load to be skipped when auto-check env var is unset")
 	}
 }
 
