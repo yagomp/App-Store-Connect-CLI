@@ -68,7 +68,7 @@ func Run(args []string, versionInfo string) int {
 	}
 
 	commandName := getCommandName(root, args)
-	if commandName != "asc" && commandName != "asc install-skills" {
+	if shouldRunBackgroundSkillsCheck(commandName) {
 		// Run this best-effort check in the background so normal command
 		// execution never waits on skills update probing.
 		go maybeCheckForSkillUpdates(context.Background())
@@ -228,6 +228,17 @@ func isBoolFlag(f *flag.Flag) bool {
 	}
 	v, ok := f.Value.(boolFlag)
 	return ok && v.IsBoolFlag()
+}
+
+func shouldRunBackgroundSkillsCheck(commandName string) bool {
+	commandName = strings.TrimSpace(commandName)
+	if commandName == "" || commandName == "asc" || commandName == "asc install-skills" {
+		return false
+	}
+
+	// Auth commands can update config credentials; skip concurrent background
+	// config writes to avoid stomping in-flight auth updates.
+	return !strings.HasPrefix(commandName, "asc auth")
 }
 
 // writeJUnitReport writes a JUnit XML report if --report junit --report-file is configured.

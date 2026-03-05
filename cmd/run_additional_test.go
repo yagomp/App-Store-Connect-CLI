@@ -198,6 +198,18 @@ func TestRun_SkipsSkillsUpdateCheckForRootInvocation(t *testing.T) {
 	}
 }
 
+func TestShouldRunBackgroundSkillsCheck_SkipsAuthCommands(t *testing.T) {
+	if shouldRunBackgroundSkillsCheck("asc auth") {
+		t.Fatal("expected auth command group to skip background skills check")
+	}
+	if shouldRunBackgroundSkillsCheck("asc auth switch") {
+		t.Fatal("expected auth subcommand to skip background skills check")
+	}
+	if !shouldRunBackgroundSkillsCheck("asc completion") {
+		t.Fatal("expected non-auth command to run background skills check")
+	}
+}
+
 func TestHasPositionalArgs_EndOfFlagsSeparator(t *testing.T) {
 	root := RootCommand("1.0.0")
 
