@@ -66,6 +66,9 @@ func TestSkillsOutputHasUpdates(t *testing.T) {
 	if skillsOutputHasUpdates("all skills are up to date") {
 		t.Fatal("expected up-to-date output to report no updates")
 	}
+	if skillsOutputHasUpdates("no update available") {
+		t.Fatal("expected singular no-update output to report no updates")
+	}
 	if !skillsOutputHasUpdates("2 updates available") {
 		t.Fatal("expected updates-available output to report updates")
 	}
